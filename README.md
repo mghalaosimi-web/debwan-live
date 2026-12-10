@@ -1,444 +1,186 @@
 <p align="center">
-  <img src="frontend/public/icon.svg" alt="Debwan Live logo" width="112" />
+  <img src="docs/brand/mghal-ecosystem-cover.svg" alt="DEBWAN LIVE — M.GH.AL Ecosystem" width="100%" />
 </p>
 
 <h1 align="center">DEBWAN LIVE</h1>
-
+<p align="center"><strong>Self-hosted Live TV, Video-on-Demand and Sports Experience</strong></p>
 <p align="center">
-  <strong>Self-hosted Live TV &amp; Video on Demand platform</strong><br>
-  Live channels, movies, series, EPG, and native Android support in one self-hosted platform.
+  <a href="https://github.com/mghalaosimi-web/debwan-live"><img src="https://img.shields.io/badge/Repository-DEBWAN%20LIVE-172B4D?style=flat-square" alt="Repository" /></a>
+  <img src="https://img.shields.io/badge/Owner%20reported-Operational-315A85?style=flat-square" alt="Owner reported operational" />
+  <img src="https://img.shields.io/badge/Version-2.4.0-B69A62?style=flat-square" alt="Version 2.4.0" />
+  <img src="https://img.shields.io/badge/License-MIT-315A85?style=flat-square" alt="MIT License" />
 </p>
 
-<p align="center">
-  <a href="#features">Features</a> •
-  <a href="#tech-stack">Tech Stack</a> •
-  <a href="#architecture">Architecture</a> •
-  <a href="#quick-start">Quick Start</a> •
-  <a href="#android-app">Android</a> •
-  <a href="#api">API</a> •
-  <a href="#contributing">Contributing</a>
-</p>
+> **Operational status:** READY — OPERATIONAL — VERIFIED BY OWNER AND USERS. The owner reports successful real-world use, including watching a match, and confirms that users have also exercised the service. This is an owner/user operational confirmation; it is distinct from the source-level checks and automated tests recorded in this repository.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/version-2.4.0-blue" alt="Version" />
-  <img src="https://img.shields.io/badge/license-MIT-green" alt="License" />
-  <img src="https://img.shields.io/badge/Go-1.22-00ADD8?logo=go&logoColor=white" alt="Go" />
-  <img src="https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs&logoColor=white" alt="Next.js" />
-  <img src="https://img.shields.io/badge/Kotlin-2.0-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin" />
-  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white" alt="Docker" />
-</p>
+DEBWAN LIVE is an independently branded, self-hosted media platform in the M.GH.AL ecosystem. It combines a web application, a Go API, an Android client, media-processing services, and infrastructure for managing authorized live channels and on-demand content.
 
-<p align="center">
-</p>
+## Project identity
 
----
+| Field | Value |
+|---|---|
+| Product | DEBWAN LIVE |
+| Product category | Self-hosted streaming and media management |
+| Owner-reported status | READY — OPERATIONAL |
+| Repository version marker | 2.4.0 (`VERSION`) |
+| Default branch | `main` |
+| License | MIT; upstream notice is retained |
+| Ecosystem | M.GH.AL |
 
-> Debwan Live is maintained as an independent product distribution. It retains the original MIT license and required upstream copyright notice; see the attribution section below.
+## Purpose and users
 
----
+The platform provides a self-hosted environment for operators who manage authorized live-stream sources, media libraries, electronic programme guides, video-on-demand catalogues, user access, and compatible playback clients.
 
-## Features
+Target users include platform administrators, media-library operators, subscribers, and users of supported web and Android clients.
 
-### Live TV & Streaming
-- Import channels from **M3U/IPTV** sources or create them manually
-- **HLS, RTMP, and MPEG-TS** stream support
-- Multiple fallback streams per channel
-- **Live emissions** — broadcast local media as live channels using FFmpeg
-- **Electronic Program Guide (EPG)** with XMLTV import
+## Verified in source
 
-### Video on Demand
-- Upload local video files (**up to 10 GB** per file)
-- **Automatic HLS transcoding** via FFmpeg with progress tracking
-- **TMDB enrichment** — auto-fetch metadata, posters, and backdrops
-- **Continue watching** — resume playback across devices
+The following capabilities have corresponding implementation or configuration evidence in the repository. Source presence does not by itself prove every provider connection or every deployment configuration is active.
 
-### Series & Episodes
-- Organize VODs into series with **seasons and episodes**
-- Series-level TMDB metadata enrichment
-- Full catalog browsing with search and filters
+- Go/Fiber REST API with authentication, user and administrative route groups.
+- Web client built with Next.js, React, and Tailwind CSS.
+- Native Android application using Kotlin, Jetpack Compose, and Media3/ExoPlayer dependencies.
+- Channel catalogue and stream metadata, with HLS playback integration.
+- VOD and series catalogue workflows, media upload/transcoding integration, and library scanning.
+- XMLTV/EPG ingestion and programme-guide workflows.
+- User favourites, watch history, and continue-watching support.
+- Xtream-compatible API paths for supported third-party clients.
+- PostgreSQL persistence and Redis integration in the containerized architecture.
+- Nginx reverse-proxy configuration, Docker Compose deployment assets, and FFmpeg-based media processing.
+- Tailscale integration paths for remote access.
 
-### Library Scanner
-- **Scan external drives/folders** for media files
-- Bulk import with automatic TMDB matching
-- Smart folder structure recognition (series/season/episode detection)
+### Feature status
 
-### User Management
-- **Role-based access** — admin and user roles
-- Account expiration and connection limits
-- Per-user **favorites** and **watch history**
-- Secure authentication with JWT + refresh tokens
-
-### Xtream Codes API
-- Compatible endpoints for **third-party IPTV players**
-- `player_api.php`, `xmltv.php`, live/movie/series routes
-- Drop-in replacement for Xtream Codes servers
-
-### Remote Access
-- Built-in **Tailscale VPN** integration
-- Automatic TLS certificates
-- Access your server securely from anywhere
-
-### Android App
-- **Native Kotlin/Jetpack Compose** application
-- **ExoPlayer** for HLS video playback
-- **D-pad and remote control** support for Android TV
-- Multi-server management (save up to 10 servers)
-- Optimized layouts for phones, tablets, and TVs
-- **APK distribution** directly from the server
-
-### Admin Dashboard
-- System statistics and overview
-- Full CRUD management for channels, VOD, series, categories, EPG, and users
-- IPTV import from M3U URLs
-- Media upload with transcoding monitoring
-- Library scanner with TMDB integration
-- Tailscale VPN status and control
-
----
-
-## Tech Stack
-
-| Layer | Technology | Purpose |
-|-------|-----------|---------|
-| **Backend** | Go 1.22, Fiber v2, GORM | REST API, business logic, transcoding |
-| **Database** | PostgreSQL 16 | Primary data store (16 tables) |
-| **Cache** | Redis 7 | Session cache, general caching |
-| **Frontend** | Next.js 14, React 18, Tailwind CSS | Server-rendered web application |
-| **Android** | Kotlin 2.0, Jetpack Compose, Hilt, ExoPlayer | Native mobile/TV client |
-| **Streaming** | FFmpeg, HLS | Video transcoding and live broadcasting |
-| **Proxy** | Nginx | Reverse proxy, rate limiting, media serving |
-| **Infrastructure** | Docker Compose | Container orchestration |
-| **VPN** | Tailscale | Encrypted remote access |
-
----
+| Capability | Classification | Evidence boundary |
+|---|---|---|
+| Owner/user operational use | **Verified & Working** | Confirmed by the project owner; not an independent load test |
+| Go API and web application | **Verified in source** | Entry points and dependency manifests |
+| Android client | **Verified in source** | Android module and Gradle configuration; physical-device QA is separate |
+| Channel catalogue and HLS player integration | **Verified in source** | Backend and frontend implementation |
+| VOD, series and EPG workflows | **Verified in source** | API, service and client structure |
+| IPTV import and media processing | **Implemented — Needs Verification** | Provider-specific runtime and edge cases require environment testing |
+| Third-party stream availability | **Configuration-dependent** | Requires a lawful, active source and provider permission |
+| Automatic multi-source failover across all clients | **Implemented — Needs Verification** | Do not assume complete failover without device/browser tests |
+| Additional analytics, scaling and delivery optimizations | **Planned / environment-dependent** | No unverified performance figures are claimed |
 
 ## Architecture
 
-```
-┌─────────────────┐    ┌─────────────────┐    ┌──────────────────┐
-│   Android App   │    │   Next.js Web   │    │  Xtream Codes    │
-│  (Kotlin/Compose)│    │   (React 18)    │    │    Clients       │
-└────────┬────────┘    └────────┬────────┘    └────────┬─────────┘
-         │                      │                      │
-         └──────────┬───────────┴──────────────────────┘
-                    │  HTTPS / HTTP
-             ┌──────┴──────┐
-             │    Nginx    │  Reverse proxy, rate limiting,
-             │   :80/443   │  media serving, stream auth
-             └──────┬──────┘
-                    │
-             ┌──────┴──────┐
-             │   Backend   │  Go/Fiber REST API
-             │    :8080    │  16 handlers, 16 services
-             └──┬───────┬──┘
-                │       │
-         ┌──────┴──┐ ┌──┴──────┐
-         │Postgres │ │  Redis  │
-         │  :5432  │ │  :6379  │
-         └─────────┘ └─────────┘
-```
-
-The backend follows a clean **layered architecture**:
-
-```
-Handler (HTTP) → Service (business logic) → Repository (data access) → Database
+```mermaid
+flowchart TB
+  subgraph Clients
+    WEB[Next.js Web Client]
+    AND[Android Client]
+    EXT[Compatible External Players]
+  end
+  EDGE[Nginx Reverse Proxy]
+  API[Go / Fiber REST API]
+  DB[(PostgreSQL)]
+  CACHE[(Redis)]
+  MEDIA[FFmpeg and Media Storage]
+  SOURCES[Operator-configured Authorized Sources]
+  WEB --> EDGE
+  AND --> EDGE
+  EXT --> EDGE
+  EDGE --> API
+  API --> DB
+  API --> CACHE
+  API --> MEDIA
+  SOURCES --> API
+  MEDIA --> WEB
+  MEDIA --> AND
 ```
 
-- **16 Handlers** — parse requests, validate input, return JSON
-- **16 Services** — business logic, transcoding, IPTV import, TMDB enrichment
-- **14 Repositories** — GORM-based data access with pagination
-- **16 Database Models** — users, channels, VODs, series, EPG, and more
+The backend follows a layered structure: HTTP handlers, business services, repositories/data access, and persistence. Nginx fronts the web/API and media routes. The Android client communicates with the API rather than sharing server-side credentials.
 
-For detailed architecture documentation, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+## Technology stack
 
----
+| Layer | Repository evidence |
+|---|---|
+| Backend | Go 1.22, Fiber v2.52.5, GORM |
+| Web | Next.js 14.2.15, React 18.3.1, Tailwind CSS 3.4.x |
+| Android | Kotlin/Jetpack Compose, Hilt, Retrofit/OkHttp, Media3/ExoPlayer |
+| Database | PostgreSQL |
+| Cache | Redis |
+| Media | FFmpeg, HLS |
+| Edge and deployment | Nginx, Docker Compose |
+| Remote access | Tailscale integration |
 
-## Quick Start
+Version references above are taken from checked-in manifests and repository configuration. Transitive dependency versions and deployed runtime versions can differ.
 
-### Prerequisites
+## Main workflows
 
-- [Docker](https://docs.docker.com/get-docker/) and Docker Compose
-- *(Optional)* Node.js 18+ and Go 1.22+ for local development
+1. An administrator configures the platform and authorized media sources.
+2. The backend imports and manages channel, programme-guide, VOD, and series metadata.
+3. Web, Android, and compatible clients retrieve catalogue data through the API.
+4. Playback requests are validated and routed through the configured media/proxy path.
+5. User-specific favourites and watch history are stored against authenticated accounts.
+6. Operators manage users, content, imports, and media-processing tasks through administrative workflows.
 
-### Production (Docker Compose)
+## Data and persistence
 
-```bash
-# 1. Clone the repository
-git clone https://github.com/mghalaosimi-web/debwan-live.git
-cd debwan-live
+PostgreSQL is the primary relational store through GORM. Redis is used for caching/session-related runtime needs. Media files and generated/transcoded assets use the configured storage paths and media-processing services. Exact production retention, backup cadence, and storage sizing depend on the deployment and must be configured by the operator.
 
-# 2. Configure environment
-cp .env.example .env
-```
+## API and integrations
 
-Edit `.env` and change **at minimum**:
+The API is organized under `/api/v1/` and includes authentication, channel, VOD, series, category, EPG, favourites, history, search, and administrative operations. The repository also contains Xtream-compatible routes.
 
-| Variable | What to change |
-|----------|---------------|
-| `DB_PASSWORD` | Strong database password |
-| `REDIS_PASSWORD` | Strong Redis password |
-| `JWT_SECRET` | Random string, 32+ characters |
-| `NEXT_PUBLIC_BASE_URL` | Public HTTPS origin used for canonical and social metadata |
-| `ADMIN_PASSWORD` | Admin account password |
-
-```bash
-# 3. Start all services
-make up
-
-# 4. Open http://localhost and log in with admin credentials
-```
-
-### Development
-
-```bash
-# Start infrastructure only (PostgreSQL + Redis)
-make dev-up
-
-# In separate terminals:
-make backend-dev     # Go backend with hot reload on :8080
-make frontend-dev    # Next.js dev server on :3000
-```
-
-### Available Make Commands
-
-| Command | Description |
-|---------|------------|
-| `make up` | Start all services (production) |
-| `make down` | Stop all services |
-| `make build` | Build all Docker images |
-| `make dev-up` | Start PostgreSQL + Redis (development) |
-| `make dev-down` | Stop development services |
-| `make backend-dev` | Run Go backend with hot reload |
-| `make frontend-dev` | Run Next.js dev server |
-| `make logs` | Follow logs from all services |
-| `make logs-backend` | Follow backend logs only |
-
-See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the full development setup guide.
-
----
-
-## Project Structure
-
-```
-debwan-live/
-├── backend/                # Go/Fiber REST API
-│   ├── cmd/server/         #   Entry point (main.go)
-│   └── internal/           #   Config, models, repos, services, handlers, middleware
-├── frontend/               # Next.js 14 web application
-│   └── src/
-│       ├── app/            #   Pages (App Router) — user, admin, auth
-│       ├── components/     #   Reusable UI components
-│       ├── context/        #   Auth & toast providers
-│       └── lib/            #   API client, types, utilities
-├── android/                # Native Android app (Kotlin/Compose)
-│   └── app/src/main/java/com/tivify/app/  # Android namespace retained for upgrade compatibility
-│       ├── ui/             #   Compose screens (splash, login, home, player, ...)
-│       ├── data/           #   API client, models, DTOs
-│       ├── util/           #   TokenManager, constants
-│       └── di/             #   Hilt dependency injection
-├── docker/                 # Docker Compose configuration
-│   └── docker-compose.yml  #   All service definitions
-├── nginx/                  # Nginx reverse proxy config
-│   ├── nginx.conf          #   Main config (gzip, rate limits, security)
-│   └── conf.d/default.conf #   Virtual server (routing, caching, auth)
-├── docs/                   # Documentation
-│   ├── ARCHITECTURE.md     #   System design & data flows
-│   ├── API.md              #   REST API reference
-│   ├── DEPLOYMENT.md       #   Production deployment guide
-│   ├── DEVELOPMENT.md      #   Local development setup
-│   └── ANDROID.md          #   Android app build & features
-├── scripts/                # Build and validation scripts
-├── .github/workflows/      # CI/CD (APK build & release)
-├── VERSION                 # Semantic version (source of truth)
-├── Makefile                # Dev/build commands
-├── .env.example            # Environment variables template
-└── LICENSE                 # MIT
-```
-
----
-
-## Android App
-
-The Android client is a native **Kotlin/Jetpack Compose** application supporting phones, tablets, and Android TV.
-
-### Key Technologies
-- **Jetpack Compose** — declarative UI with Material 3
-- **Hilt** — dependency injection
-- **ExoPlayer (Media3)** — HLS video playback
-- **Retrofit + OkHttp** — API communication
-- **DataStore** — encrypted token persistence
-- **Coil** — image loading
-
-### Screens
-- **Splash** — animated launch screen
-- **Login** — with saved servers and quick account switching
-- **Home** — continue watching + featured content
-- **Channels** — live TV grid with category filters
-- **VOD** — movie catalog with search and pagination
-- **Series** — series catalog with season/episode browsing
-- **Player** — fullscreen ExoPlayer with D-pad/remote controls
-- **Favorites & History** — per-user bookmarks and watch history
-- **EPG** — electronic program guide
-- **Profile** — settings and account management
-
-### APK Releases
-
-Pre-built APKs are available in the [Releases](../../releases) page, automatically built via GitHub Actions on every version tag.
-
-For manual builds, see [docs/ANDROID.md](docs/ANDROID.md).
-
----
-
-## API
-
-The backend exposes a comprehensive REST API at `/api/v1/`:
-
-### Public
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `POST` | `/auth/login` | Authenticate user |
-| `POST` | `/auth/refresh` | Refresh access token |
-| `POST` | `/auth/logout` | End session |
-
-### User (authenticated)
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `GET` | `/channels` | List active channels |
-| `GET` | `/vod` | List VOD catalog |
-| `GET` | `/series` | List series catalog |
-| `GET` | `/categories` | List categories |
-| `GET` | `/epg` | Get program guide |
-| `GET/POST` | `/favorites/*` | Manage favorites |
-| `GET/POST` | `/history/*` | Watch history & continue watching |
-| `GET` | `/search` | Global search |
-
-### Admin (admin role required)
-| Scope | Endpoints | Operations |
-|-------|-----------|-----------|
-| Dashboard | `/admin/dashboard/stats` | System statistics |
-| Channels | `/admin/channels/*` | CRUD + stream management |
-| VOD | `/admin/vod/*` | CRUD + TMDB enrichment |
-| Series | `/admin/series/*` | CRUD + TMDB enrichment |
-| Categories | `/admin/categories/*` | CRUD |
-| Users | `/admin/users/*` | CRUD |
-| EPG | `/admin/epg/*` | CRUD |
-| Media | `/admin/media/*` | Upload + transcoding |
-| Library | `/admin/library/*` | Scan + import |
-| IPTV | `/admin/iptv/*` | M3U import |
-| Emissions | `/admin/channels/:id/emission/*` | Live broadcasting |
-| Tailscale | `/admin/tailscale/*` | VPN management |
-
-### Xtream Codes Compatibility
-| Endpoint | Description |
-|----------|-------------|
-| `/player_api.php` | Player API (GET/POST) |
-| `/xmltv.php` | EPG in XMLTV format |
-| `/live/:user/:pass/:id` | Live stream access |
-| `/movie/:user/:pass/:id` | VOD stream access |
-| `/series/:user/:pass/:id` | Series stream access |
-
-For the complete API reference, see [docs/API.md](docs/API.md).
-
----
-
-## Docker Services
-
-| Service | Image | Purpose | Port |
-|---------|-------|---------|------|
-| **postgres** | `postgres:16-alpine` | Primary database | 5432 |
-| **redis** | `redis:7-alpine` | Cache & sessions | 6379 |
-| **backend** | Custom (Go) | REST API server | 8080 |
-| **frontend** | Custom (Next.js) | Web application | 3000 |
-| **nginx** | Custom | Reverse proxy | 80, 443 |
-| **tailscale** | Custom | VPN access | — |
-
-All services include health checks, resource limits, and automatic restart policies.
-
----
-
-## CI/CD
-
-### Automatic APK Builds
-
-This project uses **GitHub Actions** to automatically build the Android APK and publish it as a release:
-
-- **On version tags** (`v*`) — builds the APK, creates a GitHub Release, and attaches the APK
-- **Manual trigger** — run the workflow from the Actions tab at any time
-
-To create a new release:
-
-```bash
-# 1. Update version
-echo "2.5.0" > VERSION
-
-# 2. Increment versionCode in android/app/build.gradle.kts
-
-# 3. Commit, tag, and push
-git add -A
-git commit -m "Release v2.5.0"
-git tag v2.5.0
-git push origin main --tags
-```
-
-The APK will appear in the [Releases](../../releases) page within minutes.
-
----
-
-## Documentation
-
-| Document | Description |
-|----------|-------------|
-| [Architecture](docs/ARCHITECTURE.md) | System design, components, data flows, security model |
-| [API Reference](docs/API.md) | Complete REST API endpoint documentation |
-| [Deployment](docs/DEPLOYMENT.md) | Production deployment and configuration guide |
-| [Development](docs/DEVELOPMENT.md) | Local development environment setup |
-| [Android App](docs/ANDROID.md) | Mobile app build process and features |
-
----
+External integrations include operator-supplied IPTV/M3U and XMLTV sources, TMDB metadata enrichment, FFmpeg processing, and Tailscale. Sports-data and broadcaster integrations remain subject to their provider credentials, terms, territorial rights, and runtime availability.
 
 ## Security
 
-- **JWT authentication** with short-lived access tokens (15 min) and HttpOnly refresh cookies (7 days)
-- **bcrypt** password hashing
-- **Rate limiting** — 5 req/min on auth, 30 req/s on API
-- **Nginx stream auth** — `auth_request` validates tokens for media access
-- **CORS** origin validation
-- **Security headers** — CSP, HSTS, X-Frame-Options, Permissions-Policy
-- **Input validation** — URL validation (SSRF prevention), length limits, type checks
-- **Role-based access** — admin middleware on privileged routes
+The source includes JWT-based authentication, password hashing, role-based administrative middleware, request validation, rate limiting, CORS controls, security headers, and protected media access paths. Later security changes in the repository history address administrative route protection, remote-import request validation, and redaction of private stream headers from public channel responses.
 
-> **Important:** Always change the default credentials in `.env` before deploying to production. See `.env.example` for all configurable values.
+Operational requirements:
+- Use unique production secrets and credentials; never deploy example credentials.
+- Restrict administrative access and protect the server's network egress.
+- Import only media sources the operator is authorized to access and distribute.
+- Keep provider keys server-side and out of client bundles and documentation.
+- Configure TLS, backups, monitoring, and log retention for the actual deployment.
 
----
+## Testing and quality assurance
 
-## Media Sources & Legal Use
+The repository contains backend and frontend test/build tooling and Android build configuration. This documentation update did not execute Go tests, frontend tests, Android lint, APK builds, Docker builds, or live playback tests. No current passing count or CI result is asserted here. Use the repository workflows and verify the exact commit/run before making a release claim.
 
-Debwan Live is a self-hosted media management and playback platform. **No TV channels, IPTV subscriptions, paid playlists, or third-party stream credentials are bundled with this repository.** You must configure sources that you own or are explicitly authorized to access and distribute. You are responsible for complying with the laws and provider terms that apply in your jurisdiction.
+## Deployment and operations
 
----
+The repository provides Docker Compose assets, a Makefile, Nginx configuration, environment templates, and service health-check paths. The documented local workflow uses Docker and Docker Compose. Production deployment still requires valid environment configuration, persistent database/media storage, TLS, authorized content sources, and capacity planning based on measured traffic.
 
-## Contributing
+See the repository's existing documentation for detailed setup:
+- [Architecture](docs/ARCHITECTURE.md)
+- [API reference](docs/API.md)
+- [Deployment](docs/DEPLOYMENT.md)
+- [Development](docs/DEVELOPMENT.md)
+- [Android](docs/ANDROID.md)
 
-Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+## Known limitations and technical review
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+The owner-confirmed operational status is preserved. The separate technical review distinguishes source-level evidence from runtime checks and records potential follow-up work, including EPG timezone coverage, atomic source replacement guarantees, real-device playback coverage, and production observability.
 
----
+See [Technical Review](docs/MGHAL_ECOSYSTEM_REVIEW.md).
 
-## Acknowledgments
+## License and upstream attribution
 
-Debwan Live is a derivative work based on the **TIVIFY** project by [AntonioVVilla](https://github.com/AntonioVVilla/tivify), distributed under the MIT License. The upstream copyright and permission notice are preserved in [LICENSE](LICENSE). Debwan Live branding, configuration, and subsequent modifications are maintained in this repository.
+This repository is distributed under the MIT License. DEBWAN LIVE retains the upstream TIVIFY copyright and permission notice required by the license. See [LICENSE](LICENSE) and the acknowledgments in the repository history. Product branding and subsequent project changes remain independently maintained.
 
-## License
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+## M.GH.AL Ecosystem
 
----
+**Part of the M.GH.AL Ecosystem**
 
-<p align="center">
-  <sub>Built with vibes and AI</sub>
-</p>
+Developed and maintained under the M.GH.AL technology ecosystem by Mohammed Ghaleb Alaosimi.
+
+هذه المنصة منتج مستقل ضمن منظومة M.GH.AL التقنية، ويُطوَّر ويُدار تحت إشراف محمد غالب العصيمي.
+
+| Ecosystem project | Repository |
+|---|---|
+| DEBWAN LIVE | https://github.com/mghalaosimi-web/debwan-live |
+| Yemen AI | https://github.com/mghalaosimi-web/yemen-ai |
+| M.GH.AL Content Studio | https://github.com/mghalaosimi-web/mghal-content-os |
+
+### Developer & professional links
+- [Official Portfolio](https://mghalaosimi-web.vercel.app)
+- [GitHub Organization](https://github.com/mghalaosimi-web)
+- [LinkedIn](https://www.linkedin.com/in/mohammed-alaosimi-038155443/)
+- [ORCID](https://orcid.org/0009-0000-6007-3170)
+- [Credly](https://www.credly.com/users/mohammed-ghaleb-al-aosimi)
+
