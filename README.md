@@ -13,6 +13,13 @@
 
 > **Operational status:** READY — OPERATIONAL — VERIFIED BY OWNER AND USERS. The owner reports successful real-world use, including watching a match, and confirms that users have also exercised the service. This is an owner/user operational confirmation; it is distinct from the source-level checks and automated tests recorded in this repository.
 
+## Owner's Declaration / إقرار المالك
+
+**العربية:** أنا، محمد غالب العصيمي، أعددت هذا التوثيق واعتمدت ما ورد فيه بصفتي مالك هذه المشاريع. أتحمل المسؤولية عن المعلومات والأوصاف وحالات التنفيذ التي أقرّها هنا، وعن تصحيحها عند تغير واقع المشاريع. أميز في هذا المستند بين ما يظهر في ملفات المصدر، وما تم التحقق منه تشغيلياً، وما لا يزال بحاجة إلى اختبار؛ ولا أعدّ وجود الكود وحده دليلاً على نجاح التشغيل أو الجاهزية للإنتاج.
+
+**English:** I, Mohammed Ghaleb Alaosimi, authored and approved this documentation as the owner of these projects. I take responsibility for the information, descriptions, and implementation statuses stated here, and for correcting them as the projects evolve. This document distinguishes source-level implementation from operationally verified behavior and items that still require testing; the presence of code alone is not presented as proof of successful operation or production readiness.
+
+
 DEBWAN LIVE is an independently branded, self-hosted media platform in the M.GH.AL ecosystem. It combines a web application, a Go API, an Android client, media-processing services, and infrastructure for managing authorized live channels and on-demand content.
 
 ## Project identity
@@ -139,7 +146,7 @@ Operational requirements:
 
 ## Testing and quality assurance
 
-The repository contains backend and frontend test/build tooling and Android build configuration. This documentation update did not execute Go tests, frontend tests, Android lint, APK builds, Docker builds, or live playback tests. No current passing count or CI result is asserted here. Use the repository workflows and verify the exact commit/run before making a release claim.
+The repository contains backend and frontend test/build tooling and Android build configuration. No passing test count or CI result is claimed in this document. The repository contains Go, frontend, Android, and Docker test/build tooling; release approval should be based on the actual workflow results for the exact release commit and on live playback validation. Use the repository workflows and verify the exact commit/run before making a release claim.
 
 ## Deployment and operations
 
@@ -154,7 +161,7 @@ See the repository's existing documentation for detailed setup:
 
 ## Known limitations and technical review
 
-The owner-confirmed operational status is preserved. The separate technical review distinguishes source-level evidence from runtime checks and records potential follow-up work, including EPG timezone coverage, atomic source replacement guarantees, real-device playback coverage, and production observability.
+I confirm the operational status stated above while distinguishing it from source-level evidence and automated test results. I also identify follow-up work, including EPG timezone coverage, atomic source replacement guarantees, real-device playback coverage, and production observability.
 
 See [Technical Review](docs/MGHAL_ECOSYSTEM_REVIEW.md).
 
